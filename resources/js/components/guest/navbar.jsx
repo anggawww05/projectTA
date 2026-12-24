@@ -67,6 +67,7 @@ export default function Navbar() {
         { label: 'Beranda', href: '/' },
         { label: 'Etalase', href: '/showcase' },
         { label: 'Rekomendasi', href: '/recommendation' },
+        { label: 'Komprasi', href: '/komparasi' },
         { label: 'FAQ', href: '/faq' },
     ];
 
@@ -104,8 +105,8 @@ export default function Navbar() {
                                 href={item.href}
                                 aria-current={active ? 'page' : undefined}
                                 className={`relative py-2 text-[16px] transition-colors duration-300 ${active
-                                        ? 'font-medium text-[#19434A]'
-                                        : 'text-gray-800 hover:text-[#19434A]'
+                                    ? 'font-medium text-[#19434A]'
+                                    : 'text-gray-800 hover:text-[#19434A]'
                                     }`}
                             >
                                 <span>{item.label}</span>

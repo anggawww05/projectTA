@@ -1,19 +1,46 @@
-import { useState } from "react";
+function formatPercentLabel(value) {
+    const num = Number(value);
+    if (Number.isNaN(num)) return "0%";
+    return Number.isInteger(num)
+        ? `${num}%`
+        : `${num.toFixed(1).replace(/\.0$/, "")}%`;
+}
 
 export default function Slider({
+    id,
     headline,
-    min = 0,
-    max = 100,
-    step = 5,
+    value = 0,
+    min = 1,
+    max = 50,
+    step = 0.5,
+    onChange,
+    disabled = false,
 }) {
-    const [value, setValue] = useState(min);
-
     return (
-        <div className="w-full min-w-0 flex gap-2 flex-col">
-            <label className="text-lg font-semibold text-[#434343]">{headline}</label>
-            <div className="flex items-center gap-2">
-                <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => setValue(Number(e.target.value))} className="w-full rounded-xl border border-gray-300 py-2 pl-2 outline-none focus:border-[#19434A] accent-[#18424A]" /><span className="text-sm text-gray-600">{value}</span>
+        <div className="flex w-full min-w-0 flex-col gap-1.5">
+            <div className="flex items-center justify-between gap-2">
+                <label
+                    htmlFor={id}
+                    className="truncate text-xs font-semibold text-[#19434A]"
+                >
+                    {headline}
+                </label>
+                <span className="shrink-0 text-xs font-semibold tabular-nums text-[#374C30]">
+                    {formatPercentLabel(value)}
+                </span>
             </div>
+
+            <input
+                id={id}
+                type="range"
+                min={min}
+                max={max}
+                step={step}
+                value={value}
+                disabled={disabled}
+                onChange={(e) => onChange?.(Number(e.target.value))}
+                className="h-1.5 w-full cursor-pointer accent-[#1B424C] disabled:cursor-not-allowed disabled:opacity-45"
+            />
         </div>
-    )
+    );
 }

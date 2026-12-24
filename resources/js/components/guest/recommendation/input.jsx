@@ -6,14 +6,13 @@ export default function Input({
     onChange,
     options = [],
 }) {
-
-    const className = "w-full rounded-xl border border-gray-300 py-2 pl-2 outline-none focus:border-[#19434A]";
+    const className =
+        "w-full rounded-xl border border-[#ACC1BB] bg-white px-3.5 py-2.5 text-sm text-[#19434A] placeholder:text-[#3D524F]/55 outline-none transition-colors focus:border-[#1B424C] focus:ring-2 focus:ring-[#ACC1BB]/35";
 
     return (
-        <div className="w-full min-w-0 flex gap-2 flex-col">
-            <label className="text-lg font-semibold text-[#434343]">
+        <div className="flex w-full min-w-0 flex-col gap-1.5">
+            <label className="text-xs font-semibold uppercase tracking-[0.12em] text-[#374C30]">
                 {headline}
-
             </label>
 
             {type === "select" ? (
@@ -21,10 +20,7 @@ export default function Input({
                     <option value="">{placeholder}</option>
 
                     {options.map((option) => (
-                        <option
-                            key={option.id}
-                            value={option.id}
-                        >
+                        <option key={option.id} value={option.id}>
                             {option.name}
                         </option>
                     ))}
@@ -39,9 +35,6 @@ export default function Input({
                     className={className}
                 />
             )}
-            {/* <input type="text"
-                placeholder={placeholder}
-                className="w-full rounded-xl border border-gray-300 py-2 pl-2 outline-none focus:border-[#19434A]"/> */}
         </div>
     );
 }

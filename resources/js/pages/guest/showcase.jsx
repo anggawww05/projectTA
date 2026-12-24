@@ -1,3 +1,4 @@
+import { Link } from "@inertiajs/react";
 import GuestLayout from "../../layouts/guestlayout";
 import Search from "../../components/guest/search";
 import ShowcaseHero from "../../components/guest/showcase/herosection";
@@ -51,19 +52,38 @@ export default function Showcase({ drones = [] }) {
                         Menampilkan 8 dari 56 produk
                     </div>
 
-                    <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                    <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
                         {currentResults.length > 0 ? (
-                            currentResults.map((drone, index) => (
-                                <Card
-                                    key={drone.drone_id}
-                                    title={drone.name}
-                                    subheadline={formatRupiah(drone.price)}
-                                // percentage={drone.marcos_score_percentage}
-                                />
-                            ))
+                            currentResults.map((drone, index) => {
+                                const variants = ["teal", "forest", "sage"];
+                                const itemNumber = String(
+                                    (currentPage - 1) * 8 + index + 1
+                                ).padStart(2, "0");
+
+                                const droneId = drone.id ?? drone.drone_id;
+                                const detailHref = droneId
+                                    ? `/recommendation/result/detail-product?drone_id=${droneId}`
+                                    : "/recommendation/result/detail-product";
+
+                                return (
+                                    <Link
+                                        key={droneId ?? index}
+                                        href={detailHref}
+                                        className="block h-full"
+                                    >
+                                        <Card
+                                            title={drone.name}
+                                            subheadline={formatRupiah(drone.price)}
+                                            image={drone.image}
+                                            number={itemNumber}
+                                            variant={variants[index % variants.length]}
+                                        />
+                                    </Link>
+                                );
+                            })
                         ) : (
-                            <div className="rounded-xl border border-gray-300 bg-white p-8 text-center">
-                                <p className="text-gray-600">
+                            <div className="col-span-full rounded-[28px_10px_28px_10px] border border-[#ACC1BB]/75 bg-white p-8 text-center">
+                                <p className="text-[#3D524F]">
                                     Tidak ada alternatif drone.
                                 </p>
                             </div>

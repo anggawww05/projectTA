@@ -10,10 +10,11 @@ return new class extends Migration
     {
         Schema::create('criteria', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('category_id')->constrained('categories')->onDelete('cascade');
             $table->string('name');
-            // $table->string('attribute');
+            $table->string('attribute')->nullable();
             $table->string('type');
-            $table->integer('weight');
+            $table->decimal('weight', 8, 2);
             $table->timestamps();
         });
     }

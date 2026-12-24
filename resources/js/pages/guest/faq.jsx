@@ -23,21 +23,25 @@ export default function FaqPage() {
 
     return (
         <GuestLayout>
-            <section className="w-full pt-28 pb-20">
+            <section className="w-full bg-white pt-28 pb-20">
                 <div className="mx-auto w-full max-w-7xl px-6 lg:px-10">
-                    <div className="mb-10 text-center">
-                        <h1 className="text-4xl font-bold text-[#272727]">
-                            Frequently Asked{' '}
-                            <span className="italic text-[#19434A]">
-                                Questions
-                            </span>
-                        </h1>
-                        <p className="mt-3 text-gray-600">
-                            Temukan jawaban dari pertanyaan seputar Desrone.
-                        </p>
+                    <div className="w-full border-b border-[#ACC1BB]/50 py-10 text-center md:py-14">
+                        <div className="mx-auto max-w-2xl px-4">
+                            <h1 className="text-3xl font-bold leading-tight tracking-tight text-[#19434A] sm:text-4xl">
+                                Frequently Asked{' '}
+                                <span className="font-semibold italic text-[#374C30]">
+                                    Questions
+                                </span>
+                            </h1>
+                            <p className="mt-3 text-sm leading-relaxed text-[#3D524F] sm:text-base">
+                                Temukan jawaban dari pertanyaan seputar Desrone.
+                            </p>
+                        </div>
                     </div>
 
-                    <Dropdown items={faqItems} />
+                    <div className="mt-10">
+                        <Dropdown items={faqItems} />
+                    </div>
                 </div>
             </section>
         </GuestLayout>

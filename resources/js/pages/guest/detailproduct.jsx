@@ -1,32 +1,129 @@
+import { ChevronLeftIcon } from "lucide-react";
 import GuestLayout from "../../layouts/guestlayout";
 import BackButton from "../../components/guest/universal/backbutton";
+import ProductGallery from "../../components/guest/detail/productgallery";
 import SpesificationSection from "../../components/guest/detail/spesificationsection";
-import { ChevronLeftIcon } from 'lucide-react';
+import RuleChecklistSection from "../../components/guest/detail/rulechecklistsection";
+import RelatedDronesRow from "../../components/guest/detail/relateddronesrow";
+import { formatRupiah } from "../../components/guest/result/formatters";
 
-export default function DetailProduct() {
+const DEFAULT_PRODUCT = {
+    name: "DJI Mini 4 Pro Fly More Combo with RC 2 Controller",
+    price: 14990000,
+    marcos_score: 0.784,
+    description:
+        "Drone ringkas di bawah 250 gram yang dirancang untuk portabilitas tinggi dengan kemampuan perekaman 4K, stabilisasi gimbal 3-axis, dan paket tiga baterai untuk durasi terbang lebih panjang.",
+};
+
+export default function DetailProduct({
+    drone = null,
+    photos = null,
+    specs = null,
+    ruleEvaluation = null,
+    relatedDrones = null,
+    context = null,
+}) {
+    const product = drone ?? DEFAULT_PRODUCT;
+    const activeCategory = ruleEvaluation?.category ?? "Travel";
+
+    // Bangun galeri jika backend mengirim drone.image tunggal tanpa array photos
+    const resolvedPhotos =
+        photos ??
+        (drone?.image
+            ? [
+                  {
+                      id: "main",
+                      label: "Foto Utama",
+                      isMain: true,
+                      src: drone.image,
+                      variant: "teal",
+                  },
+                  {
+                      id: "side",
+                      label: "Tampak Samping",
+                      isMain: false,
+                      src: null,
+                      variant: "forest",
+                  },
+                  {
+                      id: "top",
+                      label: "Tampak Atas",
+                      isMain: false,
+                      src: null,
+                      variant: "sage",
+                  },
+                  {
+                      id: "camera",
+                      label: "Detail Kamera",
+                      isMain: false,
+                      src: null,
+                      variant: "teal-alt",
+                  },
+              ]
+            : null);
 
     return (
         <GuestLayout>
-            <section className="w-full pt-28 pb-20">
-                <div className="mx-auto w-full max-w-7xl px-6 lg:px-10 flex flex-col gap-3">
-                    <div className="flex justify-end">
+            <section className="w-full bg-white pt-28 pb-20">
+                <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-6 lg:px-10">
+                    {/* Baris Tombol Kembali */}
+                    <div>
                         <BackButton
-                            icon={<ChevronLeftIcon size={24} className="text-white" />}
+                            icon={<ChevronLeftIcon className="h-4 w-4 text-white" />}
                             text="Kembali"
                         />
                     </div>
-                    <div className="relative bg-red-400 w-full h-[500px] rounded-xl">
-                        <div className="absolute bottom-5 right-5 w-16 h-16 bg-[#1B424C] rounded-full flex flex-col items-center justify-center text-white transition-all duration-300 hover:-translate-y-2 hover:shadow-lg hover:border-[#c3c3c3]">
-                            <p className="text-md">Skor</p>
-                            <h1 className="text-lg font-semibold">0.9</h1>
+
+                    {/* Bagian 1: Galeri E-Commerce (Main Photo + Pilihan Foto) & Info Produk */}
+                    <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
+                        <div className="lg:col-span-7">
+                            <ProductGallery
+                                key={product.id ?? product.name}
+                                photos={resolvedPhotos}
+                                productName={product.name}
+                                score={product.marcos_score}
+                            />
+                        </div>
+
+                        <div className="flex flex-col gap-5 lg:col-span-5">
+                            <div>
+                                <h1 className="text-2xl font-bold leading-snug text-[#19434A] sm:text-3xl">
+                                    {product.name}
+                                </h1>
+
+                                <p className="mt-2 text-xl font-semibold text-[#374C30] sm:text-2xl">
+                                    {formatRupiah(product.price)}
+                                </p>
+                            </div>
+
+                            <div className="rounded-2xl border border-[#ACC1BB]/65 bg-[#F6F9F8] p-5">
+                                <h2 className="text-base font-semibold text-[#19434A]">
+                                    Deskripsi Produk
+                                </h2>
+                                <p className="mt-2 text-justify text-sm leading-7 text-[#3D524F]">
+                                    {product.description || "Deskripsi produk belum tersedia."}
+                                </p>
+                            </div>
                         </div>
                     </div>
-                    <div>
-                        <h1 className="text-2xl font-bold text-[#19434A]">DJI Lito X1 Drone Fly More Combo with RC 2 Controller</h1>
-                        <p className="text-xl">Rp. 10.000.000,00</p>
+
+                    {/* Bagian 2: Spesifikasi Drone & Kesesuaian Rule Kategori Berdampingan */}
+                    <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+                        <div className="lg:col-span-7">
+                            <SpesificationSection specs={specs} />
+                        </div>
+                        <div className="lg:col-span-5">
+                            <RuleChecklistSection ruleEvaluation={ruleEvaluation} />
+                        </div>
                     </div>
-                    <p className="text-md text-justify p-3 border border-gray-400 rounded-xl text-gray-">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est labor700um.</p>
-                    <SpesificationSection />
+
+                    {/* Bagian 3: Etalase Drone 1 Baris Horizontal Scroll (Urut Skor Rule-Based) */}
+                    <RelatedDronesRow
+                        drones={relatedDrones}
+                        category={activeCategory}
+                        categoryId={context?.category_id ?? ruleEvaluation?.category_id ?? null}
+                        maxPrice={context?.max_price ?? null}
+                    />
                 </div>
             </section>
         </GuestLayout>

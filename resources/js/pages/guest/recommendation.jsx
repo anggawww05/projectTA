@@ -2,40 +2,37 @@ import GuestLayout from "../../layouts/guestlayout";
 import ShowcaseHero from "../../components/guest/showcase/herosection";
 import Tabel from "../../components/guest/recommendation/tabel";
 
-
-
-export default function Recommendation({ categories }) {
-
+export default function Recommendation({
+    categories = [],
+    criteriaByCategory = {},
+}) {
     return (
         <GuestLayout>
-            <section className="w-full pt-28 pb-20">
+            <section className="w-full bg-white pt-28 pb-20">
                 <div className="mx-auto w-full max-w-7xl px-6 lg:px-10">
                     <ShowcaseHero />
 
-                    <div className="mt-10 md:items-center justify-center flex flex-col gap-2 text-center">
-
-                            <p className="mt-2 text-gray-600">
-                                Cari
-                            </p>
-                            <h1 className="text-5xl font-bold text-[#272727]">
-                                Rekomendasi <span className="text-[#19434A] italic">Drone</span>
+                    <div className="mt-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+                        <div>
+                            <h1 className="text-4xl font-bold text-[#19434A]">
+                                Rekomendasi{" "}
+                                <span className="italic text-[#374C30]">
+                                    Drone
+                                </span>
                             </h1>
 
-                            <p className="text-gray-600">
-                                Sesuai Kebutuhanmu!
+                            <p className="mt-3 text-[#3D524F]">
+                                Tentukan kategori, batas anggaran, dan bobot kriteria sesuai kebutuhan Anda.
                             </p>
-                            <p className="mt-8 text-gray-600">
-                                Pilih preferensi dan bobot kriteria, dan dapatkan rekomendasi drone terbaik  untukmu
-                            </p>
-
-
+                        </div>
 
                     </div>
 
-                    <Tabel categories={categories}/>
-
+                    <Tabel
+                        categories={categories}
+                        criteriaByCategory={criteriaByCategory}
+                    />
                 </div>
-
             </section>
         </GuestLayout>
     );

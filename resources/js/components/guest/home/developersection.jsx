@@ -1,36 +1,66 @@
-import HeadlineSection from "./headlinesection";
 import { Link } from '@inertiajs/react';
+import HeadlineSection from './headlinesection';
 
 export default function DeveloperSection() {
     return (
-        <section className="w-full py-20 bg-linear-to-bl from-white via-white to-[#ACC1BB]">
-            <div className="max-w-7xl mx-auto w-full">
-                <HeadlineSection title="Tentang" highlight="Developer" />
+        <section className="relative w-full py-24">
+            <div className="mx-auto w-full max-w-7xl px-6 lg:px-10">
+                <HeadlineSection title="Tentang" highlight="Developer" align="right" />
 
-                <div className="mt-12 flex flex-col items-center md:flex-row gap-8">
-                    <div className="flex w-full bg-white rounded-2xl shadow-sm p-6 border border-[#e1e1e1] transition-all duration-300 hover:-translate-y-2">
-                        <div className="flex gap-6">
-                            <Link href="/" className="">
-                                <img src="/images/gambar-tentangdev.png" alt="developer" className="h-full w-auto object-contain" />
-                            </Link>
-                            <div className="flex flex-col gap-2 my-auto">
-                                <div>
-                                    <h3 className="text-lg text-[#272727]">Developer</h3>
-                                    <h2 className="text-xl font-bold text-[#272727] text-justify">Anak Agung Gede Angga Putra Wibawa</h2>
-                                </div>
-                                <div>
-                                    <h3 className="text-lg text-[#272727]">NIM</h3>
-                                    <h2 className="text-xl font-bold text-[#272727] text-justify">2308561099</h2>
-                                </div>
-                                <div>
-                                    <h3 className="text-lg text-[#272727]">Penjaluran</h3>
-                                    <h2 className="text-xl font-bold text-[#272727] text-justify">Knowledge & Discovery (J2)</h2>
-                                </div>
+                <div className="mt-14 grid grid-cols-1 items-center gap-10 md:grid-cols-12 md:gap-12">
+                    {/* Kolom Kiri: Identitas & deskripsi ringkas langsung di kanvas putih */}
+                    <div className="order-2 text-center md:order-1 md:col-span-7 md:text-left">
+                        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#374C30]">
+                            Developer
+                        </p>
+                        <h3 className="mt-2 text-2xl font-bold tracking-tight text-[#19434A] sm:text-3xl">
+                            Anak Agung Gede Angga Putra Wibawa
+                        </h3>
+
+                        <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[#3D524F] md:mx-0">
+                            Pengembang Desrone, sistem pendukung keputusan pemilihan drone
+                            berbasis metode Rule-Based dan MARCOS untuk membantu pengguna
+                            menentukan pilihan sesuai spesifikasi dan kebutuhan.
+                        </p>
+
+                        <div className="mt-7 flex flex-wrap items-center justify-center gap-x-10 gap-y-4 border-t border-[#ACC1BB]/60 pt-5 md:justify-start">
+                            <div>
+                                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#374C30]">
+                                    NIM
+                                </p>
+                                <p className="mt-1 text-base font-semibold text-[#1B424C]">
+                                    2308561099
+                                </p>
+                            </div>
+
+                            <span
+                                aria-hidden="true"
+                                className="hidden h-9 w-px bg-[#ACC1BB]/60 sm:block"
+                            />
+
+                            <div>
+                                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#374C30]">
+                                    Penjaluran
+                                </p>
+                                <p className="mt-1 text-base font-semibold text-[#1B424C]">
+                                    Knowledge &amp; Discovery (J2)
+                                </p>
                             </div>
                         </div>
                     </div>
-                    <div className="w-full">
-                        <p className="text-justify text-base leading-8 text-gray-700 md:text-lg">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+
+                    {/* Kolom Kanan: Potret lingkaran tanpa kotak pembungkus */}
+                    <div className="order-1 flex justify-center md:order-2 md:col-span-5 md:justify-end">
+                        <Link
+                            href="/"
+                            className="block rounded-full ring-1 ring-[#ACC1BB] ring-offset-8 ring-offset-white transition-transform duration-300 hover:-translate-y-1"
+                        >
+                            <img
+                                src="/images/gambar-tentangdev.png"
+                                alt="Anak Agung Gede Angga Putra Wibawa"
+                                className="h-52 w-52 rounded-full object-cover sm:h-60 sm:w-60"
+                            />
+                        </Link>
                     </div>
                 </div>
             </div>

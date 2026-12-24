@@ -1,9 +1,12 @@
-export default function Button({
-    icon,
-    text,
-    onClick
-}) {
+export default function Button({ icon, text, onClick }) {
     return (
-        <button type="button" onClick={onClick} className="bg-[#1B424C] text-white py-2 px-6 w-full rounded-xl flex items-center gap-2 hover:bg-[#255d6a] transition">{icon}<span>{text}</span></button>
+        <button
+            type="button"
+            onClick={onClick}
+            className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#1B424C] px-6 py-3 text-sm font-semibold text-white transition-colors duration-300 hover:bg-[#374C30]"
+        >
+            {icon}
+            <span>{text}</span>
+        </button>
     );
 }

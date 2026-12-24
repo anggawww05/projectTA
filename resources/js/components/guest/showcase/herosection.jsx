@@ -1,26 +1,18 @@
 export default function ShowcaseHero() {
     return (
-        <section
-            className="relative flex min-h-[300px] w-full items-center overflow-hidden rounded-2xl bg-cover bg-center p-6 md:p-8"
-            style={{
-                backgroundImage: "url('/images/bg-etalase.png')",
-            }}
-        >
-            <div className="w-full max-w-[430px] rounded-2xl border border-white/30 bg-white/70 p-6 backdrop-blur-md md:p-8">
-
-                <h1 className="text-2xl font-bold leading-tight text-[#262626] md:text-3xl">
-                    Jelajahi Dunia dengan
-                    <br />
-                    Perspektif Baru
+        <section className="w-full border-b border-[#ACC1BB]/50 py-10 text-center md:py-14">
+            <div className="mx-auto max-w-2xl px-4">
+                <h1 className="text-3xl font-bold leading-tight tracking-tight text-[#19434A] sm:text-4xl">
+                    Jelajahi Dunia dengan{' '}
+                    <span className="font-semibold italic text-[#374C30]">
+                        Perspektif Baru
+                    </span>
                 </h1>
 
-                <div className="my-4 h-[2px] w-20 bg-[#19434A]" />
-
-                <p className="text-justify text-sm leading-6 text-gray-700 md:text-base">
-                    Temukan drone terbaik sesuai kebutuhanmu
-                    dengan rekomendasi berbasis kriteria data.
-                </p>
-
+                {/* <div className="mx-auto my-4 flex items-center justify-center gap-2">
+                    <span className="h-[2px] w-12 rounded-full bg-[#1B424C]" />
+                    <span className="h-[2px] w-4 rounded-full bg-[#374C30]" />
+                </div> */}
             </div>
         </section>
     );

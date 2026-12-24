@@ -10,11 +10,12 @@ return new class extends Migration
     {
         Schema::create('rules', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('category_id')->constrained('drones')->onDelete('cascade');
-            $table->string('attribute');
-            $table->string('operator');
-            $table->integer('value');
-            $table->integer('score');
+            $table->foreignId('category_id')->constrained('categories')->onDelete('cascade');
+            $table->foreignId('criteria_id')->nullable()->index();
+            $table->foreignId('operator_option_id')->nullable()->index();
+            $table->foreignId('boolean_criteria_id')->nullable()->index();
+            $table->foreignId('poin_option_id')->nullable()->index();
+            $table->string('value')->nullable();
             $table->timestamps();
         });
     }
