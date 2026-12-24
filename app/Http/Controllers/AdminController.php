@@ -210,20 +210,8 @@ class AdminController extends Controller
                 continue;
             }
 
-            // Sesuaikan bila Excel mengekspor sel kosong ekstra di ujung kanan
+            // Abaikan kolom ekstra tanpa header di ujung kanan Excel, atau pad jika kurang
             if (count($values) > $expectedCount) {
-                $extraCells = array_slice($values, $expectedCount);
-                $hasNonEmptyExtra = !empty(array_filter(
-                    $extraCells,
-                    fn ($v) => trim((string) $v) !== ''
-                ));
-
-                if ($hasNonEmptyExtra) {
-                    return back()->withErrors([
-                        'file' => "Jumlah kolom berlebih pada baris {$line}. Pastikan jumlah kolom sesuai header.",
-                    ]);
-                }
-
                 $values = array_slice($values, 0, $expectedCount);
             } elseif (count($values) < $expectedCount) {
                 $values = array_pad($values, $expectedCount, '');
