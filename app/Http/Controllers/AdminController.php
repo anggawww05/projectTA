@@ -1066,18 +1066,22 @@ class AdminController extends Controller
 
     private function readXlsxWorkbook(string $filePath): array
     {
-        if (!class_exists(\ZipArchive::class)) {
-            throw new \RuntimeException('Ekstensi PHP ZipArchive tidak aktif untuk membaca file .xlsx.');
-        }
+        $zip = null;
 
-        $zip = new \ZipArchive();
-        if ($zip->open($filePath) !== true) {
-            throw new \RuntimeException('File Excel (.xlsx) tidak valid atau rusak.');
+        if (class_exists(\ZipArchive::class)) {
+            $zip = new \ZipArchive();
+            if ($zip->open($filePath) !== true) {
+                throw new \RuntimeException('File Excel (.xlsx) tidak valid atau rusak.');
+            }
+            $readEntry = fn (string $path): string|false => $zip->getFromName($path);
+        } else {
+            $entries = $this->extractZipEntriesPurePhp($filePath);
+            $readEntry = fn (string $path): string|false => $entries[$path] ?? false;
         }
 
         try {
-            $sharedStrings = $this->readXlsxSharedStrings($zip);
-            $sheets = $this->resolveXlsxSheetPaths($zip);
+            $sharedStrings = $this->readXlsxSharedStrings($readEntry);
+            $sheets = $this->resolveXlsxSheetPaths($readEntry);
 
             if (empty($sheets)) {
                 throw new \RuntimeException('Worksheet pada file Excel (.xlsx) tidak ditemukan.');
@@ -1113,9 +1117,9 @@ class AdminController extends Controller
                 $droneSheetPath = $sheets[0]['path'];
             }
 
-            $droneRows = $this->parseXlsxSheetXml($zip, $droneSheetPath, $sharedStrings);
+            $droneRows = $this->parseXlsxSheetXml($readEntry, $droneSheetPath, $sharedStrings);
             $imageRows = $imageSheetPath !== null
-                ? $this->parseXlsxSheetXml($zip, $imageSheetPath, $sharedStrings)
+                ? $this->parseXlsxSheetXml($readEntry, $imageSheetPath, $sharedStrings)
                 : null;
 
             return [
@@ -1123,14 +1127,99 @@ class AdminController extends Controller
                 'drone_images' => $imageRows,
             ];
         } finally {
-            $zip->close();
+            if ($zip !== null) {
+                $zip->close();
+            }
         }
     }
 
-    private function readXlsxSharedStrings(\ZipArchive $zip): array
+    /**
+     * Fallback pembaca arsip ZIP (.xlsx) murni dengan PHP + gzinflate (zlib)
+     * agar upload .xlsx tetap bekerja di hosting yang belum mengaktifkan ext-zip.
+     */
+    private function extractZipEntriesPurePhp(string $filePath): array
+    {
+        $raw = @file_get_contents($filePath);
+        if ($raw === false || strlen($raw) < 22) {
+            throw new \RuntimeException('File Excel (.xlsx) tidak valid atau tidak dapat dibaca.');
+        }
+
+        // Cari End of Central Directory (EOCD) signature: PK\x05\x06
+        $eocdPos = strrpos($raw, "\x50\x4b\x05\x06");
+        if ($eocdPos === false || $eocdPos + 22 > strlen($raw)) {
+            throw new \RuntimeException('Struktur arsip Excel (.xlsx) tidak valid.');
+        }
+
+        $eocd = unpack(
+            'vdisk/vcdDisk/vdiskEntries/vtotalEntries/VcdSize/VcdOffset',
+            substr($raw, $eocdPos + 4, 16)
+        );
+
+        $entries = [];
+        $pos = (int) $eocd['cdOffset'];
+        $totalEntries = (int) $eocd['totalEntries'];
+        $rawLen = strlen($raw);
+
+        for ($i = 0; $i < $totalEntries; $i++) {
+            if ($pos + 46 > $rawLen || substr($raw, $pos, 4) !== "\x50\x4b\x01\x02") {
+                break;
+            }
+
+            $header = unpack(
+                'vverMade/vverNeeded/vflags/vmethod/vmodTime/vmodDate/Vcrc/VcompSize/VuncompSize/vnameLen/vextraLen/vcommentLen/vdiskStart/vinternalAttr/VexternalAttr/VlocalOffset',
+                substr($raw, $pos + 4, 42)
+            );
+
+            $nameLen = (int) $header['nameLen'];
+            $extraLen = (int) $header['extraLen'];
+            $commentLen = (int) $header['commentLen'];
+            $name = ltrim(substr($raw, $pos + 46, $nameLen), '/');
+            $pos += 46 + $nameLen + $extraLen + $commentLen;
+
+            if ($name === '' || str_ends_with($name, '/')) {
+                continue;
+            }
+
+            $localOffset = (int) $header['localOffset'];
+            if ($localOffset + 30 > $rawLen || substr($raw, $localOffset, 4) !== "\x50\x4b\x03\x04") {
+                continue;
+            }
+
+            $localHeader = unpack('vlocNameLen/vlocExtraLen', substr($raw, $localOffset + 26, 4));
+            $dataOffset = $localOffset + 30 + (int) $localHeader['locNameLen'] + (int) $localHeader['locExtraLen'];
+            $compSize = (int) $header['compSize'];
+
+            if ($dataOffset + $compSize > $rawLen) {
+                continue;
+            }
+
+            $compressed = substr($raw, $dataOffset, $compSize);
+            $method = (int) $header['method'];
+
+            if ($method === 0) {
+                $entries[$name] = $compressed;
+            } elseif ($method === 8) {
+                if (!function_exists('gzinflate')) {
+                    throw new \RuntimeException('Ekstensi PHP zlib (gzinflate) tidak aktif di server untuk membaca file .xlsx.');
+                }
+                $decoded = @gzinflate($compressed);
+                if ($decoded !== false) {
+                    $entries[$name] = $decoded;
+                }
+            }
+        }
+
+        if (empty($entries)) {
+            throw new \RuntimeException('Isi file Excel (.xlsx) kosong atau tidak dapat diekstrak.');
+        }
+
+        return $entries;
+    }
+
+    private function readXlsxSharedStrings(callable $readEntry): array
     {
         $sharedStrings = [];
-        $sharedStringsXml = $zip->getFromName('xl/sharedStrings.xml');
+        $sharedStringsXml = $readEntry('xl/sharedStrings.xml');
 
         if ($sharedStringsXml === false) {
             return $sharedStrings;
@@ -1156,9 +1245,9 @@ class AdminController extends Controller
         return $sharedStrings;
     }
 
-    private function parseXlsxSheetXml(\ZipArchive $zip, string $sheetPath, array $sharedStrings): array
+    private function parseXlsxSheetXml(callable $readEntry, string $sheetPath, array $sharedStrings): array
     {
-        $sheetXml = $zip->getFromName($sheetPath);
+        $sheetXml = $readEntry($sheetPath);
 
         if ($sheetXml === false) {
             throw new \RuntimeException("Worksheet ({$sheetPath}) pada file Excel (.xlsx) tidak ditemukan.");
@@ -1234,14 +1323,14 @@ class AdminController extends Controller
         return $rows;
     }
 
-    private function resolveXlsxSheetPaths(\ZipArchive $zip): array
+    private function resolveXlsxSheetPaths(callable $readEntry): array
     {
         $fallback = [
             ['name' => 'sheet1', 'path' => 'xl/worksheets/sheet1.xml'],
         ];
 
-        $workbookXml = $zip->getFromName('xl/workbook.xml');
-        $relsXml = $zip->getFromName('xl/_rels/workbook.xml.rels');
+        $workbookXml = $readEntry('xl/workbook.xml');
+        $relsXml = $readEntry('xl/_rels/workbook.xml.rels');
 
         if ($workbookXml === false || $relsXml === false) {
             return $fallback;
