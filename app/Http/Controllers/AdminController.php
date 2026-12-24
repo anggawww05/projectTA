@@ -107,6 +107,14 @@ class AdminController extends Controller
         try {
             if ($extension === 'xlsx') {
                 $workbookData = $this->readXlsxWorkbook($filePath);
+                \Log::info('XLSX IMPORT DIAGNOSTIC', [
+                    'php_version' => PHP_VERSION,
+                    'file_size' => filesize($filePath),
+                    'drone_header_count' => count($workbookData['drones'][0] ?? []),
+                    'drone_row_2_count' => count($workbookData['drones'][1] ?? []),
+                    'image_header_count' => count($workbookData['drone_images'][0] ?? []),
+                    'image_row_2_count' => count($workbookData['drone_images'][1] ?? []),
+            ]);
                 $sheetRows = $workbookData['drones'];
                 $imageSheetRows = $workbookData['drone_images'];
             } else {
