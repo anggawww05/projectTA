@@ -6,7 +6,7 @@ import Slider from "./slider";
 const MIN_WEIGHT = 1;
 const MAX_WEIGHT_CAP = 50;
 
-const FRIENDLY_CRITERIA_NAMES = {
+const FormatCriteria = {
     price: "Harga",
     weight: "Berat",
     flight_time: "Durasi Terbang",
@@ -120,7 +120,7 @@ function rebalanceWeights(currentWeights, keys, changedKey, rawNextValue) {
             const share =
                 freeSum > 0
                     ? ((Number(currentWeights[k]) || 0) / freeSum) *
-                      remainingBudget
+                    remainingBudget
                     : remainingBudget / freeKeys.length;
             tentative[k] = share;
 
@@ -248,10 +248,10 @@ export default function Tabel({ categories = [], criteriaByCategory = {} }) {
                 className="rounded-2xl border border-[#ACC1BB]/75 bg-white p-6 lg:col-span-5"
             >
                 <div className="flex items-center justify-between border-b border-[#ACC1BB]/50 pb-3">
-                    <h2 className="text-sm font-bold tracking-tight text-[#19434A]">
+                    <h2 className="text-xl font-semibold">
                         Preferensi
                     </h2>
-                    <span className="text-[11px] font-semibold text-[#374C30]">
+                    <span className="text-[11px] font-semibold text-red-500">
                         Wajib
                     </span>
                 </div>
@@ -286,7 +286,7 @@ export default function Tabel({ categories = [], criteriaByCategory = {} }) {
                             htmlFor="rec-max-price"
                             className="text-base font-semibold text-[#374C30]"
                         >
-                            Biaya Maksimum (IDR)
+                            Biaya Maksimum (Rp.)
                         </label>
                         <input
                             id="rec-max-price"
@@ -323,11 +323,11 @@ export default function Tabel({ categories = [], criteriaByCategory = {} }) {
             {/* Kanan: Bobot Kriteria Auto-Balancing 100% */}
             <div className="rounded-2xl border border-[#ACC1BB]/75 bg-white p-6 lg:col-span-7">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#ACC1BB]/50 pb-3">
-                    <div className="flex items-center gap-2.5">
-                        <h2 className="text-sm font-bold tracking-tight text-[#19434A]">
+                    <div className="w-full flex items-center justify-between">
+                        <h2 className="text-base font-semibold text-[#374C30]">
                             Bobot Kriteria
                         </h2>
-                        <span className="text-[11px] font-medium text-[#3D524F]">
+                        <span className="text-[11px] font-medium text-yellow-600">
                             {isCustomized ? "Custom" : "Default Pakar"}
                         </span>
                     </div>
@@ -358,7 +358,7 @@ export default function Tabel({ categories = [], criteriaByCategory = {} }) {
                                 key={`${selectedCategory}-${item.attribute}`}
                                 id={`weight-${item.attribute}`}
                                 headline={
-                                    FRIENDLY_CRITERIA_NAMES[item.attribute] ??
+                                    FormatCriteria[item.attribute] ??
                                     item.name
                                 }
                                 min={MIN_WEIGHT}
@@ -372,8 +372,8 @@ export default function Tabel({ categories = [], criteriaByCategory = {} }) {
                         ))}
                     </div>
                 ) : (
-                    <div className="mt-5 rounded-xl border border-dashed border-[#ACC1BB]/75 bg-[#F6F9F8] px-5 py-10 text-center">
-                        <p className="text-xs font-medium text-[#3D524F]">
+                    <div className="mt-5 rounded-xl border border-dashed border-[#ACC1BB]/75 px-5 py-10 text-center">
+                        <p className="text-xs font-medium text-gray-400">
                             Pilih kategori penggunaan terlebih dahulu untuk
                             menampilkan bobot default pakar dan menyesuaikannya.
                         </p>

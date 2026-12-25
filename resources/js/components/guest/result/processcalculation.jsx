@@ -1,3 +1,4 @@
+import { Check, X } from "lucide-react";
 import { useState } from "react";
 import { formatRupiah } from "./formatters";
 
@@ -27,14 +28,19 @@ function formatMatrixCell(code, val) {
 }
 
 function StatusTag({ passed, passLabel = "Lolos", failLabel = "Tidak" }) {
+    if (passed) {
+        return (
+            <span className="inline-flex items-center justify-center gap-1.5 font-medium text-[#1B424C]">
+                <Check className="h-3.5 w-3.5 shrink-0 text-emerald-700" strokeWidth={2.5} />
+                <span>{passLabel}</span>
+            </span>
+        );
+    }
+
     return (
-        <span
-            className={`inline-block rounded-md px-2 py-0.5 text-[11px] font-semibold ${passed
-                ? "border border-emerald-200 bg-emerald-50 text-emerald-800"
-                : "border border-rose-200 bg-rose-50 text-rose-700"
-                }`}
-        >
-            {passed ? passLabel : failLabel}
+        <span className="inline-flex items-center justify-center gap-1.5 text-[#3D524F]/65">
+            <X className="h-3.5 w-3.5 shrink-0 text-rose-600" strokeWidth={2.5} />
+            <span>{failLabel}</span>
         </span>
     );
 }
@@ -96,7 +102,7 @@ export default function ProcessCalculation({ processData = null }) {
             {/* Header + Tab navigasi tahap */}
             <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
                 <div>
-                    <p className="text-xl font-semibold uppercase tracking-[0.14em] text-[#374C30]">
+                    <p className="text-xl font-semibold text-[#374C30] flex items-center justify-center">
                         Proses Perhitungan Algoritma (Rule-Based & MARCOS)
                     </p>
                     {/* <h2 className="mt-1 text-2xl font-bold text-[#19434A] sm:text-3xl">
@@ -133,7 +139,7 @@ export default function ProcessCalculation({ processData = null }) {
                 {/* TAHAP 1: Evaluasi Rule-Based & Filter Threshold/Anggaran */}
                 {showStep("rule_based") && (
                     <StepBlock
-                        title="Evaluasi Rule-Based & Penyaringan Threshold / Anggaran"
+                        title="Evaluasi Rule-Based & Penyaringan Threshold"
 
                     >
                         <div className="overflow-x-auto rounded-xl border border-[#ACC1BB]/60">
@@ -146,7 +152,7 @@ export default function ProcessCalculation({ processData = null }) {
                                         <th className="px-3 py-2.5 text-right font-semibold">Skor / Maks</th>
                                         <th className="px-3 py-2.5 text-right font-semibold">Kesesuaian</th>
                                         <th className="px-3 py-2.5 text-center font-semibold">Threshold</th>
-                                        <th className="px-3 py-2.5 text-center font-semibold">Anggaran</th>
+                                        <th className="px-3 py-2.5 text-center font-semibold">Budget</th>
                                         <th className="px-3 py-2.5 text-center font-semibold">Status Filter</th>
                                     </tr>
                                 </thead>
@@ -312,8 +318,8 @@ export default function ProcessCalculation({ processData = null }) {
                                     ))}
                                 </tbody>
                                 <tfoot className="border-t-2 border-[#ACC1BB]/75 text-xs">
-                                    <tr className="bg-[#F3F7F5] font-semibold text-[#19434A]">
-                                        <td className="sticky left-0 bg-[#F3F7F5] px-3 py-2">
+                                    <tr className="font-semibold text-[#19434A]">
+                                        <td className="sticky left-0 px-3 py-2">
                                             Solusi Ideal (AI)
                                         </td>
                                         {criteria.map((c) => (
@@ -326,7 +332,7 @@ export default function ProcessCalculation({ processData = null }) {
                                         ))}
                                     </tr>
                                     <tr className="border-t border-[#ACC1BB]/45 bg-[#FAFDFC] font-semibold text-[#3D524F]">
-                                        <td className="sticky left-0 bg-[#FAFDFC] px-3 py-2">
+                                        <td className="sticky left-0 px-3 py-2">
                                             Solusi Anti-Ideal (AAI)
                                         </td>
                                         {criteria.map((c) => (
@@ -411,7 +417,7 @@ export default function ProcessCalculation({ processData = null }) {
                                                 C{idx + 1}
                                             </th>
                                         ))}
-                                        <th className="bg-[#EEF4F2] px-3 py-2.5 text-right font-bold text-[#19434A]">
+                                        <th className=" px-3 py-2.5 text-right font-bold text-[#19434A]">
                                             S<sub>i</sub>
                                         </th>
                                     </tr>
@@ -430,7 +436,7 @@ export default function ProcessCalculation({ processData = null }) {
                                                     {formatNumber(row.values?.[c.code], 4)}
                                                 </td>
                                             ))}
-                                            <td className="bg-[#F6F9F8] px-3 py-2 text-right font-bold tabular-nums text-[#19434A]">
+                                            <td className="px-3 py-2 text-right font-bold tabular-nums text-[#19434A]">
                                                 {formatNumber(row.sum_value, 4)}
                                             </td>
                                         </tr>
@@ -448,7 +454,7 @@ export default function ProcessCalculation({ processData = null }) {
                         title="Derajat Utilitas, Fungsi Utilitas & Perankingan Akhir MARCOS"
 
                     >
-                        <div className="mb-4 flex flex-wrap items-center gap-4 rounded-xl border border-[#ACC1BB]/55 bg-[#F6F9F8] px-4 py-2.5 text-xs text-[#3D524F]">
+                        <div className="mb-4 flex flex-wrap items-center gap-4 rounded-xl border border-[#ACC1BB]/55 px-4 py-2.5 text-xs text-[#3D524F]">
                             <span>
                                 Total Ideal (S<sub>AI</sub>):{" "}
                                 <strong className="text-[#19434A]">
@@ -476,7 +482,7 @@ export default function ProcessCalculation({ processData = null }) {
                                         <th className="px-3 py-2.5 text-right font-semibold">K<sub>i</sub><sup>+</sup></th>
                                         <th className="px-3 py-2.5 text-right font-semibold">f(K<sub>i</sub><sup>&minus;</sup>)</th>
                                         <th className="px-3 py-2.5 text-right font-semibold">f(K<sub>i</sub><sup>+</sup>)</th>
-                                        <th className="bg-[#EEF4F2] px-3 py-2.5 text-right font-bold text-[#19434A]">
+                                        <th className="px-3 py-2.5 text-right font-bold text-[#19434A]">
                                             f(K<sub>i</sub>) Akhir
                                         </th>
                                     </tr>
@@ -487,7 +493,7 @@ export default function ProcessCalculation({ processData = null }) {
                                             key={row.drone_id}
                                             className={
                                                 row.rank === 1
-                                                    ? "bg-[#F3F7F5]/65 font-medium"
+                                                    ? " font-medium"
                                                     : "hover:bg-[#F9FBFA]"
                                             }
                                         >
@@ -515,7 +521,7 @@ export default function ProcessCalculation({ processData = null }) {
                                             <td className="px-3 py-2.5 text-right tabular-nums">
                                                 {formatNumber(row.f_plus, 4)}
                                             </td>
-                                            <td className="bg-[#F6F9F8] px-3 py-2.5 text-right font-bold tabular-nums text-[#1B424C]">
+                                            <td className="px-3 py-2.5 text-right font-bold tabular-nums text-[#1B424C]">
                                                 {formatNumber(row.marcos_score, 4)}
                                             </td>
                                         </tr>
@@ -533,7 +539,7 @@ export default function ProcessCalculation({ processData = null }) {
                         title="Hasil Akhir Rank Aggregation (Mean Rank)"
 
                     >
-                        <div className="mb-4 flex flex-wrap items-center gap-4 rounded-xl border border-[#ACC1BB]/55 bg-[#F6F9F8] px-4 py-2.5 text-xs text-[#3D524F]">
+                        <div className="mb-4 flex flex-wrap items-center gap-4 rounded-xl border border-[#ACC1BB]/55 px-4 py-2.5 text-xs text-[#3D524F]">
                             <span>
                                 Rumus:{" "}
                                 <strong className="text-[#19434A]">
@@ -589,7 +595,7 @@ export default function ProcessCalculation({ processData = null }) {
                                                 key={row.drone_id}
                                                 className={
                                                     row.rank === 1
-                                                        ? "bg-[#F3F7F5]/65 font-medium"
+                                                        ? " font-medium"
                                                         : "bg-white hover:bg-[#F9FBFA]"
                                                 }
                                             >
@@ -619,7 +625,7 @@ export default function ProcessCalculation({ processData = null }) {
                                                 <td className="px-3 py-2.5 text-center tabular-nums">
                                                     {row.total_rank}
                                                 </td>
-                                                <td className="bg-[#F6F9F8] px-3 py-2.5 text-center font-bold tabular-nums text-[#1B424C]">
+                                                <td className="px-3 py-2.5 text-center font-bold tabular-nums text-[#1B424C]">
                                                     {Number.isInteger(Number(row.mean_rank))
                                                         ? Number(row.mean_rank)
                                                         : formatNumber(row.mean_rank, 1)}

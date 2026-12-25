@@ -1,35 +1,35 @@
 import { useState } from "react";
 
-const DEFAULT_PHOTOS = [
-    {
-        id: "main",
-        label: "Foto Utama",
-        isMain: true,
-        src: null,
-        variant: "teal",
-    },
-    {
-        id: "side",
-        label: "Tampak Samping",
-        isMain: false,
-        src: null,
-        variant: "forest",
-    },
-    {
-        id: "top",
-        label: "Tampak Atas",
-        isMain: false,
-        src: null,
-        variant: "sage",
-    },
-    {
-        id: "camera",
-        label: "Detail Kamera",
-        isMain: false,
-        src: null,
-        variant: "teal-alt",
-    },
-];
+// const DEFAULT_PHOTOS = [
+//     {
+//         id: "main",
+//         label: "Foto Utama",
+//         isMain: true,
+//         src: null,
+//         variant: "teal",
+//     },
+//     {
+//         id: "side",
+//         label: "Tampak Samping",
+//         isMain: false,
+//         src: null,
+//         variant: "forest",
+//     },
+//     {
+//         id: "top",
+//         label: "Tampak Atas",
+//         isMain: false,
+//         src: null,
+//         variant: "sage",
+//     },
+//     {
+//         id: "camera",
+//         label: "Detail Kamera",
+//         isMain: false,
+//         src: null,
+//         variant: "teal-alt",
+//     },
+// ];
 
 function PlaceholderPreview({ variant, label, large = false }) {
     const shapes = {
@@ -69,9 +69,8 @@ function PlaceholderPreview({ variant, label, large = false }) {
                 {shapes[variant] ?? shapes.teal}
             </div>
             <span
-                className={`relative z-10 rounded-full border border-[#ACC1BB]/80 bg-white/90 font-semibold text-[#19434A] ${
-                    large ? "px-4 py-1.5 text-xs" : "px-2 py-0.5 text-[10px]"
-                }`}
+                className={`relative z-10 rounded-full border border-[#ACC1BB]/80 bg-white/90 font-semibold text-[#19434A] ${large ? "px-4 py-1.5 text-xs" : "px-2 py-0.5 text-[10px]"
+                    }`}
             >
                 {label}
             </span>
@@ -99,7 +98,7 @@ export default function ProductGallery({
     return (
         <div className="flex w-full flex-col gap-3">
             {/* Bagian Atas: Preview Foto Utama */}
-            <div className="relative h-[320px] w-full overflow-hidden rounded-2xl border border-[#ACC1BB]/75 bg-[#F2F7F5] sm:h-[420px]">
+            <div className="relative h-[320px] w-full overflow-hidden rounded-2xl border border-[#ACC1BB]/75 bg-white sm:h-[420px]">
                 {activePhoto?.src ? (
                     <img
                         src={activePhoto.src}
@@ -112,12 +111,6 @@ export default function ProductGallery({
                         label={activePhoto?.label ?? "Foto Utama"}
                         large
                     />
-                )}
-
-                {activePhoto?.isMain && (
-                    <span className="absolute top-4 left-4 z-20 rounded-full bg-[#1B424C] px-3 py-1 text-[11px] font-semibold text-white">
-                        Foto Utama
-                    </span>
                 )}
 
                 {score !== null && score !== undefined && (
@@ -133,7 +126,12 @@ export default function ProductGallery({
             </div>
 
             {/* Bagian Bawah: Opsi Pilihan Foto Lainnya */}
-            <div className="grid grid-cols-4 gap-3 sm:flex sm:flex-wrap sm:gap-3">
+            <div
+                className="grid w-full gap-3"
+                style={{
+                    gridTemplateColumns: `repeat(${Math.min(Math.max(galleryItems.length, 1), 5)}, minmax(0, 1fr))`,
+                }}
+            >
                 {galleryItems.map((photo, index) => {
                     const isSelected = index === activeIndex;
 
@@ -144,11 +142,10 @@ export default function ProductGallery({
                             onClick={() => setActiveIndex(index)}
                             aria-label={`Pilih ${photo.label ?? `Foto ${index + 1}`}`}
                             aria-pressed={isSelected}
-                            className={`relative h-20 w-full cursor-pointer overflow-hidden rounded-xl border-2 bg-[#F2F7F5] transition-all sm:h-20 sm:w-28 ${
-                                isSelected
-                                    ? "border-[#1B424C] ring-2 ring-[#ACC1BB]/50"
-                                    : "border-[#ACC1BB]/50 opacity-75 hover:border-[#374C30] hover:opacity-100"
-                            }`}
+                            className={`relative h-20 w-full cursor-pointer overflow-hidden rounded-xl border-2 bg-white transition-all sm:h-24 ${isSelected
+                                ? "border-[#1B424C] ring-2 ring-[#ACC1BB]/50"
+                                : "border-[#ACC1BB]/50 opacity-75 hover:border-[#374C30] hover:opacity-100"
+                                }`}
                         >
                             {photo.src ? (
                                 <img

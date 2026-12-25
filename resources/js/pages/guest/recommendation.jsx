@@ -22,7 +22,7 @@ export default function Recommendation({
                             </h1>
 
                             <p className="mt-3 text-[#3D524F]">
-                                Tentukan kategori, batas anggaran, dan bobot kriteria sesuai kebutuhan Anda.
+                                Tentukan kategori, batas biaya, dan bobot kriteria sesuai kebutuhan Anda.
                             </p>
                         </div>
 

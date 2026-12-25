@@ -13,7 +13,6 @@ class CriteriaSeeder extends Seeder
 
         // Definisi kriteria & tipe (cost/benefit) per 4 kategori:
         // 1 = Hobi Pemula, 2 = Travel, 3 = Professional, 4 = Aksi
-        // Bobot awal diset 1 terlebih dahulu agar mudah disesuaikan per kategori nanti
         $baseCriteria = [
             ['name' => 'Price',                     'attribute' => 'price',               'type' => 'cost'],
             ['name' => 'Weight',                    'attribute' => 'weight',              'type' => 'cost'],
@@ -25,26 +24,62 @@ class CriteriaSeeder extends Seeder
             ['name' => 'Max Speed',                 'attribute' => 'max_speed',           'type' => 'benefit'],
             ['name' => 'Release Year',              'attribute' => 'release_year',        'type' => 'benefit'],
             ['name' => 'Volume Dimension',          'attribute' => 'volume_dimension',    'type' => 'cost'],
-            ['name' => 'Battery Count',             'attribute' => 'battery_count',    'type' => 'cost'],
+            ['name' => 'Battery Count',             'attribute' => 'battery_count',       'type' => 'benefit'],
         ];
 
-        // Bobot per kategori (sementara 1 semua — tinggal ubah sesuai prioritas tiap kategori)
+        // Bobot per kategori dalam persen (total masing-masing kategori = 100%)
         $weightsByCategory = [
             1 => [ // Hobi Pemula
-                'price' => 1, 'weight' => 1, 'flight_time' => 1, 'sensor_size' => 1, 'photo_resolution' => 1,
-                'video_resolution' => 1, 'max_wind_resistance' => 1, 'max_speed' => 1, 'release_year' => 1, 'volume_dimension' => 1, 'battery_count' => 1,
+                'price' => 25,
+                'weight' => 15,
+                'flight_time' => 5,
+                'sensor_size' => 5,
+                'photo_resolution' => 5,
+                'video_resolution' => 5,
+                'max_wind_resistance' => 5,
+                'max_speed' => 5,
+                'release_year' => 5,
+                'volume_dimension' => 10,
+                'battery_count' => 15,
             ],
             2 => [ // Travel
-                'price' => 1, 'weight' => 1, 'flight_time' => 1, 'sensor_size' => 1, 'photo_resolution' => 1,
-                'video_resolution' => 1, 'max_wind_resistance' => 1, 'max_speed' => 1, 'release_year' => 1, 'volume_dimension' => 1, 'battery_count' => 1,
+                'price' => 5,
+                'weight' => 20,
+                'flight_time' => 15,
+                'sensor_size' => 5,
+                'photo_resolution' => 10,
+                'video_resolution' => 10,
+                'max_wind_resistance' => 5,
+                'max_speed' => 5,
+                'release_year' => 5,
+                'volume_dimension' => 5,
+                'battery_count' => 15,
             ],
             3 => [ // Professional
-                'price' => 1, 'weight' => 1, 'flight_time' => 1, 'sensor_size' => 1, 'photo_resolution' => 1,
-                'video_resolution' => 1, 'max_wind_resistance' => 1, 'max_speed' => 1, 'release_year' => 1, 'volume_dimension' => 1, 'battery_count' => 1,
+                'price' => 5,
+                'weight' => 5,
+                'flight_time' => 5,
+                'sensor_size' => 15,
+                'photo_resolution' => 10,
+                'video_resolution' => 15,
+                'max_wind_resistance' => 15,
+                'max_speed' => 5,
+                'release_year' => 5,
+                'volume_dimension' => 5,
+                'battery_count' => 15,
             ],
-            4 => [ // Aksi / FPV
-                'price' => 1, 'weight' => 1, 'flight_time' => 1, 'sensor_size' => 1, 'photo_resolution' => 1,
-                'video_resolution' => 1, 'max_wind_resistance' => 1, 'max_speed' => 1, 'release_year' => 1, 'volume_dimension' => 1, 'battery_count' => 1,
+            4 => [ // Aksi
+                'price' => 5,
+                'weight' => 5,
+                'flight_time' => 5,
+                'sensor_size' => 10,
+                'photo_resolution' => 10,
+                'video_resolution' => 10,
+                'max_wind_resistance' => 10,
+                'max_speed' => 20,
+                'release_year' => 5,
+                'volume_dimension' => 5,
+                'battery_count' => 15,
             ],
         ];
 

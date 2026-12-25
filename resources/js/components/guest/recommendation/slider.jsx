@@ -21,7 +21,7 @@ export default function Slider({
             <div className="flex items-center justify-between gap-2">
                 <label
                     htmlFor={id}
-                    className="truncate text-xs font-semibold text-[#19434A]"
+                    className="truncate text-xs font-semibold text-black"
                 >
                     {headline}
                 </label>

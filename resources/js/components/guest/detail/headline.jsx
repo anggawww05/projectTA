@@ -4,7 +4,7 @@ export default function Headline({
     meta = null,
 }) {
     return (
-        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#ACC1BB]/55 pb-3.5">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="text-xl font-bold text-[#19434A] sm:text-2xl">
                 {title}
                 {highlight && (

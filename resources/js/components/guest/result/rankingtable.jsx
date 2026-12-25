@@ -34,8 +34,8 @@ export default function RankingTable({
     const rankBadgeClass = isTopOne
         ? "bg-[#1B424C] text-white"
         : isTopThree
-          ? "bg-[#374C30] text-white"
-          : "border border-[#ACC1BB] bg-[#F2F7F5] text-[#19434A]";
+            ? "bg-[#374C30] text-white"
+            : "border border-[#ACC1BB] bg-[#F2F7F5] text-[#19434A]";
 
     const formattedMeanRank =
         meanRank !== null && meanRank !== undefined
@@ -55,7 +55,7 @@ export default function RankingTable({
                 </div>
 
                 {/* Thumbnail atau shape abstrak hijau halus */}
-                <div className="relative hidden h-16 w-24 shrink-0 overflow-hidden rounded-xl bg-[#F2F7F5] sm:block">
+                <div className="relative hidden h-16 w-24 shrink-0 overflow-hidden rounded-xl bg-white sm:block">
                     {image ? (
                         <img
                             src={image}
@@ -82,7 +82,7 @@ export default function RankingTable({
 
             {/* Kanan: Rule-Based, MARCOS, Mean Rank + Tautan Detail */}
             <div className="flex flex-wrap items-center justify-between gap-5 border-t border-[#ACC1BB]/40 pt-3 md:justify-end md:border-t-0 md:pt-0">
-                <div className="flex items-center gap-4 sm:gap-5">
+                {/* <div className="flex items-center gap-4 sm:gap-5">
                     {percentage !== null && percentage !== undefined && (
                         <div className="text-left md:text-right">
                             <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#374C30]">
@@ -136,13 +136,13 @@ export default function RankingTable({
                             </div>
                         </>
                     )}
-                </div>
+                </div> */}
 
                 <Link
                     href={detailHref}
                     className="inline-flex items-center rounded-full border border-[#ACC1BB] bg-white px-4 py-1.5 text-xs font-semibold text-[#19434A] transition-colors hover:border-[#1B424C] hover:bg-[#F3F7F5]"
                 >
-                    Detail &rarr;
+                    Detail
                 </Link>
             </div>
         </article>

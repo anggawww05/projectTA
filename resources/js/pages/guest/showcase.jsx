@@ -1,4 +1,4 @@
-import { Link } from "@inertiajs/react";
+import { Link, router } from "@inertiajs/react";
 import GuestLayout from "../../layouts/guestlayout";
 import Search from "../../components/guest/search";
 import ShowcaseHero from "../../components/guest/showcase/herosection";
@@ -6,11 +6,21 @@ import Card from "../../components/guest/card";
 import { useState } from "react";
 import Pagination from "../../components/guest/showcase/pagination";
 
-
-
-export default function Showcase({ drones = [] }) {
+export default function Showcase({ drones = [], searchQuery = "" }) {
     const [currentPage, setCurrentPage] = useState(1);
+    const [search, setSearch] = useState(searchQuery);
 
+    const handleSearch = (value) => {
+        setSearch(value);
+        setCurrentPage(1);
+        router.get(
+            "/showcase",
+            value ? { q: value } : {},
+            { preserveState: true, replace: true }
+        );
+    };
+
+    const totalPages = Math.max(1, Math.ceil(drones.length / 8));
     const currentResults = drones.slice((currentPage - 1) * 8, currentPage * 8);
 
     const formatRupiah = (price) => {
@@ -43,13 +53,17 @@ export default function Showcase({ drones = [] }) {
                             </p>
                         </div>
 
-                        <Search placeholder="Cari drone..." />
+                        <Search
+                            placeholder="Cari drone..."
+                            value={search}
+                            onChange={handleSearch}
+                        />
 
                     </div>
 
 
                     <div className="flex justify-end text-gray-600 mt-6">
-                        Menampilkan 8 dari 56 produk
+                        Menampilkan {currentResults.length} dari {drones.length} produk
                     </div>
 
                     <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -91,10 +105,11 @@ export default function Showcase({ drones = [] }) {
                     </div>
                 </div>
 
-                <div className="mt-12">
-                    <Pagination currentPage={currentPage} totalPages={7} onPageChange={setCurrentPage} />
-
-                </div>
+                {totalPages > 1 && (
+                    <div className="mt-12">
+                        <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setCurrentPage} />
+                    </div>
+                )}
 
             </section>
         </GuestLayout>

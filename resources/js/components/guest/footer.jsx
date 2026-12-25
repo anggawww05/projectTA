@@ -5,6 +5,7 @@ export default function Footer() {
         { label: 'Beranda', href: '/' },
         { label: 'Etalase', href: '/showcase' },
         { label: 'Rekomendasi', href: '/recommendation' },
+        { label: 'Komparasi', href: '/comparison' },
         { label: 'FAQ', href: '/faq' },
     ];
 
@@ -19,7 +20,7 @@ export default function Footer() {
                     <Link href="/" className="inline-block">
                         <img src="/images/logo-putih.png" alt="logo" className="mb-4 h-7 w-auto object-contain transition-all duration-300 hover:-translate-y-2"></img>
                     </Link>
-                    <p className="max-w-md text-sm leading-relaxed text-gray-200">loremploremp ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                    <p className="max-w-md text-sm leading-relaxed text-gray-200">Desrone adalah sistem pendukung keputusan pemilihan Drone berbasis preferensi dan kebutuhan.
                     </p>
                 </div>
 
@@ -40,8 +41,8 @@ export default function Footer() {
                     <h3 className="mb-4 text-xl font-normal transition-all duration-300 hover:-translate-y-2">
                         Kontak Kami
                     </h3>
-                    <a href="tel:082146867079" className="text-sm font-semibold text-gray-100 hover:text-gray-300">
-                        082146867079
+                    <a href="tel:" className="text-sm font-semibold text-gray-100 hover:text-gray-300 italic">
+                        To be announce
                     </a>
 
                 </div>

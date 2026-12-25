@@ -40,7 +40,7 @@ export default function Card({
         <article className="group flex h-full w-full min-w-0 flex-col justify-between rounded-[28px_10px_28px_10px] border border-[#ACC1BB]/75 bg-white p-5 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#1B424C]">
             <div>
                 {/* Area Visual Atas: Foto produk jika tersedia, atau shape abstrak hijau pakem */}
-                <div className="relative h-40 w-full overflow-hidden rounded-[20px_6px_20px_6px] bg-[#F2F7F5]">
+                <div className="relative h-40 w-full overflow-hidden rounded-[20px_6px_20px_6px] bg-white">
                     {image ? (
                         <img
                             src={image}

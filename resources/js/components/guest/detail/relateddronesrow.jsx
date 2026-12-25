@@ -80,7 +80,7 @@ export default function RelatedDronesRow({
     const variants = ["teal", "forest", "sage"];
 
     return (
-        <section className="mt-8 border-t border-[#ACC1BB]/55 pt-10">
+        <section className="">
             <div className="">
                 <div>
                     <h2 className="mt-1 text-2xl font-bold tracking-tight text-[#19434A] sm:text-3xl">
@@ -143,11 +143,11 @@ export default function RelatedDronesRow({
                             href={detailHref}
                             className="relative block w-[265px] shrink-0 snap-start sm:w-[280px]"
                         >
-                            {ruleScore !== null && (
+                            {/* {ruleScore !== null && (
                                 <span className="pointer-events-none absolute top-8 right-8 z-20 rounded-full bg-[#1B424C] px-2.5 py-0.5 text-xs font-semibold text-white">
                                     {Number(ruleScore).toFixed(0)}%
                                 </span>
-                            )}
+                            )} */}
 
                             <Card
                                 title={drone.name}

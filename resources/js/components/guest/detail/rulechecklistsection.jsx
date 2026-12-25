@@ -1,34 +1,6 @@
-import { Check, HelpCircle, X } from "lucide-react";
+import { Check, X } from "lucide-react";
+import { formatFriendlyRuleLabel } from "../result/formatters";
 import Headline from "./headline";
-
-const DEFAULT_RULE_EVALUATION = {
-    category: "Travel",
-    percentage: 75,
-    score: 12,
-    maxScore: 16,
-    rules: [
-        {
-            label: "Berat <= 250 gram",
-            points: 5,
-            status: "passed",
-        },
-        {
-            label: "Jumlah Baterai >= 2 unit",
-            points: 4,
-            status: "passed",
-        },
-        {
-            label: "Durasi Terbang >= 25 menit",
-            points: 3,
-            status: "passed",
-        },
-        {
-            label: "Fitur Active Track",
-            points: 4,
-            status: "failed",
-        },
-    ],
-};
 
 function resolveStatus(rule) {
     if (rule.status) {
@@ -43,16 +15,34 @@ function resolveStatus(rule) {
     return "unknown";
 }
 
+function RuleStatusCell({ status }) {
+    if (status === "passed") {
+        return (
+            <span className="inline-flex items-center gap-1.5 font-medium text-[#1B424C]">
+                <Check className="h-3.5 w-3.5 text-emerald-700" strokeWidth={2.5} />
+                <span>Ya</span>
+            </span>
+        );
+    }
+
+    if (status === "failed") {
+        return (
+            <span className="inline-flex items-center gap-1.5 text-[#3D524F]/65">
+                <X className="h-3.5 w-3.5 text-rose-600" strokeWidth={2.5} />
+                <span>Tidak</span>
+            </span>
+        );
+    }
+
+    return <span className="text-[#3D524F]/60">Tidak terdata</span>;
+}
+
 export default function RuleChecklistSection({ ruleEvaluation }) {
-    const data = ruleEvaluation ?? DEFAULT_RULE_EVALUATION;
+    const data = ruleEvaluation ?? {};
     const rules = Array.isArray(data.rules) ? data.rules : [];
 
-    const passedCount = rules.filter(
-        (rule) => resolveStatus(rule) === "passed"
-    ).length;
-
     return (
-        <section className="flex h-full flex-col justify-between rounded-2xl border border-[#ACC1BB]/75 bg-white p-6">
+        <section className="flex h-full flex-col justify-between rounded-2xl border border-[#ACC1BB]/75 bg-white p-6 font-poppins">
             <div>
                 <Headline
                     title="Kesesuaian"
@@ -60,91 +50,48 @@ export default function RuleChecklistSection({ ruleEvaluation }) {
                     meta={`Kategori ${data.category ?? "Travel"}`}
                 />
 
-                {/* Ringkasan skor kategori */}
-                <div className="mt-5 flex items-center justify-between rounded-xl border border-[#ACC1BB]/55 bg-[#F6F9F8] px-4 py-3">
-                    <div>
-                        <p className="text-sm font-semibold text-[#19434A]">
-                            Skor Rule-Based
-                        </p>
-                        <p className="mt-0.5 text-xs text-[#3D524F]">
-                            {passedCount} dari {rules.length} aturan terpenuhi
-                            {data.score !== undefined && data.maxScore !== undefined
-                                ? ` (${data.score}/${data.maxScore} poin)`
-                                : ""}
-                        </p>
-                    </div>
-                    <span className="text-xl font-bold text-[#19434A]">
-                        {data.percentage != null
-                            ? `${Number(data.percentage).toFixed(0)}%`
-                            : "-"}
-                    </span>
-                </div>
-
-                {/* Daftar Rule: Hijau terpenuhi, Merah tidak terpenuhi */}
-                <ul className="mt-4 flex flex-col gap-2.5">
-                    {rules.map((rule, index) => {
-                        const status = resolveStatus(rule);
-                        const isPassed = status === "passed";
-                        const isFailed = status === "failed";
-
-                        const rowStyle = isPassed
-                            ? "border-emerald-200 bg-emerald-50/70"
-                            : isFailed
-                                ? "border-rose-200 bg-rose-50/70"
-                                : "border-dashed border-amber-200 bg-amber-50/70";
-
-                        const iconWrapStyle = isPassed
-                            ? "bg-emerald-600 text-white"
-                            : isFailed
-                                ? "bg-rose-600 text-white"
-                                : "bg-amber-500 text-white";
-
-                        const statusTextStyle = isPassed
-                            ? "text-emerald-700"
-                            : isFailed
-                                ? "text-rose-700"
-                                : "text-amber-800";
-
-                        const statusLabel = isPassed
-                            ? "Terpenuhi"
-                            : isFailed
-                                ? "Tidak Terpenuhi"
-                                : "UNKNOWN";
-
-                        return (
-                            <li
-                                key={rule.label ?? index}
-                                className={`flex items-center justify-between gap-3 rounded-xl border px-3.5 py-3 ${rowStyle}`}
-                            >
-                                <div className="flex min-w-0 items-center gap-2.5">
-                                    <span
-                                        className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${iconWrapStyle}`}
+                {/* Daftar Rule: style seragam dengan Insight Kesesuaian Kategori di halaman komparasi */}
+                <div className="mt-4 overflow-hidden rounded-xl border border-[#ACC1BB]/60 bg-white">
+                    <table className="w-full border-collapse text-left text-lg sm:text-sm">
+                        <thead>
+                            <tr className="border-b border-[#ACC1BB]/55 font-semibold">
+                                <th className="px-4 py-3">Skor Rule-Based</th>
+                                <th className="w-28 px-4 py-3 text-right">{data.percentage != null
+                                    ? `${Number(data.percentage).toFixed(0)}%`
+                                    : "-"}</th>
+                            </tr>
+                        </thead>
+                        <tbody className="divide-y divide-[#ACC1BB]/35">
+                            {rules.length > 0 ? (
+                                rules.map((rule, index) => (
+                                    <tr
+                                        key={`${rule.label ?? "rule"}-${index}`}
+                                        className="hover:bg-[#F9FBFA]"
                                     >
-                                        {isPassed ? (
-                                            <Check className="h-3 w-3" strokeWidth={2.5} />
-                                        ) : isFailed ? (
-                                            <X className="h-3 w-3" strokeWidth={2.5} />
-                                        ) : (
-                                            <HelpCircle className="h-3 w-3" strokeWidth={2.25} />
-                                        )}
-                                    </span>
-
-                                    <p className="truncate text-sm font-medium text-[#19434A]">
-                                        {rule.label}
-                                    </p>
-                                </div>
-
-                                <span
-                                    className={`shrink-0 text-xs font-semibold ${statusTextStyle}`}
-                                >
-                                    {statusLabel}
-                                </span>
-                            </li>
-                        );
-                    })}
-                </ul>
+                                        <td className="px-4 py-3 font-medium text-gray-600">
+                                            {formatFriendlyRuleLabel(rule.label)}
+                                        </td>
+                                        <td className="px-4 py-3 text-right">
+                                            <RuleStatusCell
+                                                status={resolveStatus(rule)}
+                                            />
+                                        </td>
+                                    </tr>
+                                ))
+                            ) : (
+                                <tr>
+                                    <td
+                                        colSpan={2}
+                                        className="px-4 py-6 text-center text-xs text-gray-600"
+                                    >
+                                        Belum ada aturan aktif untuk kategori ini.
+                                    </td>
+                                </tr>
+                            )}
+                        </tbody>
+                    </table>
+                </div>
             </div>
-
         </section>
     );
 }

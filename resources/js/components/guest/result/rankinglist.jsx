@@ -22,7 +22,7 @@ export default function RankingList({
 
     return (
         <div className="mt-8">
-            <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#ACC1BB]/55 pb-3">
+            {/* <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#ACC1BB]/55 pb-3">
                 <h2 className="text-base font-bold tracking-tight text-[#19434A] sm:text-lg">
                     Peringkat{" "}
                     <span className="font-semibold italic text-[#374C30]">
@@ -38,7 +38,7 @@ export default function RankingList({
                         {totalCount || items.length} drone
                     </span>
                 </div>
-            </div>
+            </div> */}
 
             <div className="mt-4 flex flex-col gap-3">
                 {items.map((drone, index) => (

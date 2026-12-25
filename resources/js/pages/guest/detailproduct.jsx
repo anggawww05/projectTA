@@ -15,6 +15,25 @@ const DEFAULT_PRODUCT = {
         "Drone ringkas di bawah 250 gram yang dirancang untuk portabilitas tinggi dengan kemampuan perekaman 4K, stabilisasi gimbal 3-axis, dan paket tiga baterai untuk durasi terbang lebih panjang.",
 };
 
+function parseInTheBox(raw) {
+    if (!raw || typeof raw !== "string") return [];
+    const text = raw.trim();
+    if (!text) return [];
+
+    let parts;
+    if (/\r?\n/.test(text)) {
+        parts = text.split(/\r?\n+/);
+    } else if (/[;•]/.test(text)) {
+        parts = text.split(/[;•]+/);
+    } else {
+        parts = text.split(/,(?![^()]*\))/);
+    }
+
+    return parts
+        .map((item) => item.replace(/^[\s\-–—•*]+|^\d+[.)]\s*/g, "").trim())
+        .filter(Boolean);
+}
+
 export default function DetailProduct({
     drone = null,
     photos = null,
@@ -25,47 +44,48 @@ export default function DetailProduct({
 }) {
     const product = drone ?? DEFAULT_PRODUCT;
     const activeCategory = ruleEvaluation?.category ?? "Travel";
+    const inTheBoxItems = parseInTheBox(product.in_the_box);
 
     // Bangun galeri jika backend mengirim drone.image tunggal tanpa array photos
     const resolvedPhotos =
         photos ??
         (drone?.image
             ? [
-                  {
-                      id: "main",
-                      label: "Foto Utama",
-                      isMain: true,
-                      src: drone.image,
-                      variant: "teal",
-                  },
-                  {
-                      id: "side",
-                      label: "Tampak Samping",
-                      isMain: false,
-                      src: null,
-                      variant: "forest",
-                  },
-                  {
-                      id: "top",
-                      label: "Tampak Atas",
-                      isMain: false,
-                      src: null,
-                      variant: "sage",
-                  },
-                  {
-                      id: "camera",
-                      label: "Detail Kamera",
-                      isMain: false,
-                      src: null,
-                      variant: "teal-alt",
-                  },
-              ]
+                {
+                    id: "main",
+                    label: "Foto Utama",
+                    isMain: true,
+                    src: drone.image,
+                    variant: "teal",
+                },
+                {
+                    id: "side",
+                    label: "Tampak Samping",
+                    isMain: false,
+                    src: null,
+                    variant: "forest",
+                },
+                {
+                    id: "top",
+                    label: "Tampak Atas",
+                    isMain: false,
+                    src: null,
+                    variant: "sage",
+                },
+                {
+                    id: "camera",
+                    label: "Detail Kamera",
+                    isMain: false,
+                    src: null,
+                    variant: "teal-alt",
+                },
+            ]
             : null);
 
     return (
         <GuestLayout>
             <section className="w-full bg-white pt-28 pb-20">
-                <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-6 lg:px-10">
+                <div className="mx-auto flex w-full max-w-7xl flex-col gap-4 px-6 lg:px-10">
                     {/* Baris Tombol Kembali */}
                     <div>
                         <BackButton
@@ -96,13 +116,41 @@ export default function DetailProduct({
                                 </p>
                             </div>
 
-                            <div className="rounded-2xl border border-[#ACC1BB]/65 bg-[#F6F9F8] p-5">
-                                <h2 className="text-base font-semibold text-[#19434A]">
+                            <div className="flex max-h-[500px] flex-col rounded-2xl border border-[#ACC1BB]/65 p-5">
+                                <h2 className="shrink-0 text-base font-semibold">
                                     Deskripsi Produk
                                 </h2>
-                                <p className="mt-2 text-justify text-sm leading-7 text-[#3D524F]">
-                                    {product.description || "Deskripsi produk belum tersedia."}
-                                </p>
+                                <div className="mt-2 flex-1 overflow-y-auto pr-2">
+                                    <p className="whitespace-pre-line text-justify text-sm leading-7 text-gray-600">
+                                        {product.description || "Deskripsi produk belum tersedia."}
+                                    </p>
+
+                                    <div className="mt-5">
+                                        <h3 className="text-base font-semibold">
+                                            In The Box
+                                        </h3>
+                                        {inTheBoxItems.length > 0 ? (
+                                            <ul className="mt-2 space-y-1.5 text-sm leading-6 text-gray-600">
+                                                {inTheBoxItems.map((item, idx) => (
+                                                    <li
+                                                        key={`${item}-${idx}`}
+                                                        className="flex items-start gap-2.5"
+                                                    >
+                                                        <span
+                                                            aria-hidden="true"
+                                                            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#374C30]"
+                                                        />
+                                                        <span>{item}</span>
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        ) : (
+                                            <p className="mt-1.5 text-sm text-gray-600">
+                                                Paket pembelian tidak terdata.
+                                            </p>
+                                        )}
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>

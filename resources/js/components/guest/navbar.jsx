@@ -67,7 +67,7 @@ export default function Navbar() {
         { label: 'Beranda', href: '/' },
         { label: 'Etalase', href: '/showcase' },
         { label: 'Rekomendasi', href: '/recommendation' },
-        { label: 'Komprasi', href: '/komparasi' },
+        { label: 'Komparasi', href: '/komparasi' },
         { label: 'FAQ', href: '/faq' },
     ];
 
